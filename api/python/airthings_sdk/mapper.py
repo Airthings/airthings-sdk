@@ -31,19 +31,11 @@ class Airthings:
     _client_secret: str
 
     _unit: GetMultipleSensorsUnit
-    _access_token: AirthingsToken = AirthingsToken()
+    _access_token: AirthingsToken
+    _auth_api_client: Client
+    _api_client: AuthenticatedClient
 
-    _auth_api_client: Client = Client(
-        base_url=AUTH_URL,
-        raise_on_unexpected_status=True,
-    )
-    _api_client: AuthenticatedClient = AuthenticatedClient(
-        base_url=API_URL,
-        token="invalid_token",  # Should authenticate and update before using
-        raise_on_unexpected_status=True,
-    )
-
-    devices: dict[str, AirthingsDevice] = {}
+    devices: dict[str, AirthingsDevice]
 
     def __init__(
         self,
@@ -56,6 +48,20 @@ class Airthings:
         self._client_id = client_id
         self._client_secret = client_secret
         self._unit = GetMultipleSensorsUnit.METRIC if is_metric else GetMultipleSensorsUnit.IMPERIAL
+
+        # Per instance: as class attributes, every Airthings shared one token, one pair of API clients and one
+        # devices dict, so a second set of credentials would reuse the first one's token.
+        self._access_token = AirthingsToken()
+        self._auth_api_client = Client(
+            base_url=AUTH_URL,
+            raise_on_unexpected_status=True,
+        )
+        self._api_client = AuthenticatedClient(
+            base_url=API_URL,
+            token="invalid_token",  # Should authenticate and update before using
+            raise_on_unexpected_status=True,
+        )
+        self.devices = {}
 
         if web_session:
             self._auth_api_client.set_async_httpx_client(web_session)
