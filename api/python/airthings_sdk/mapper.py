@@ -82,7 +82,7 @@ class Airthings:
             expires_in = auth_response.json().get("expires_in")
 
             self._access_token.set_token(access_token=access_token, expires_in=expires_in)
-            self._api_client.token = self._access_token.value
+            self._api_client.token = access_token
         except LibUnexpectedStatus as e:
             raise UnexpectedStatusError(e.status_code, e.content) from e
 
