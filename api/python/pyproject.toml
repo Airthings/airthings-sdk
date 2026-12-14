@@ -18,10 +18,11 @@ packages = [
 ]
 include = ["airthings_api_client/py.typed"]
 
-[tool.poetry.group.dev.dependencies]
-pylint = "^4.0.0"
-black = "^26.0.0"
-mypy = "^2.0.0"
+[dependency-groups]
+dev = [
+    "ruff==0.17.6",
+    "ty==1.2.0",
+]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
