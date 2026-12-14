@@ -6,24 +6,27 @@ API SDK for Airthings consumer products.
 
 ## Prerequisites
 
-- [Python](https://www.python.org/downloads/) 3.10+
-- [Poetry](https://python-poetry.org/docs/#installation) 2.x
+- [Python](https://www.python.org/downloads/) 3.10+ (`.python-version` pins 3.14 for development)
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ## Getting started
 
 ```bash
-make install
+uv sync --locked
 ```
+
+`prek install` at the repository root wires up the git hooks (gitleaks, ruff and ty).
 
 ## Available commands
 
 | Command | Description |
 |---------|-------------|
-| `make install` | Install dependencies |
-| `make generate` | Regenerate API client from `openapi.yaml` |
-| `make format` | Format code with black |
-| `make lint` | Run black, pylint, and mypy |
-| `make check` | Format + lint |
+| `uv sync --locked` | Install dependencies |
+| `uv run ruff format` | Format code |
+| `uv run ruff check` | Lint code |
+| `uv run ty check` | Type-check code |
+
+The generated `airthings_api_client/` is excluded from ruff and ty.
 
 ## Regenerating the API client
 
