@@ -2,11 +2,11 @@
 
 import time
 from dataclasses import dataclass, field
-from typing import Optional, cast
+from typing import cast
 
 from airthings_api_client.models import (
-    SensorResponseType0,
     DeviceResponse,
+    SensorResponseType0,
     SensorsResponse,
 )
 from airthings_api_client.types import Unset
@@ -41,8 +41,8 @@ class AirthingsDevice:
     serial_number: str
     type: str
     name: str
-    home: Optional[str]
-    recorded: Optional[str]
+    home: str | None
+    recorded: str | None
     sensors: list[AirthingsSensor] = field(default_factory=list)
 
     @classmethod
@@ -73,8 +73,8 @@ class AirthingsDevice:
 class AirthingsToken:
     """Representation of an Airthings API token."""
 
-    value: Optional[str] = None
-    _expires: Optional[int] = None
+    value: str | None = None
+    _expires: int | None = None
 
     def set_token(self, access_token: str, expires_in: int):
         """Set the token and its expiration time."""

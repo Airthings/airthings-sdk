@@ -1,11 +1,10 @@
 """Module providing an Airthings API SDK."""
 
 import logging
-from typing import List, Optional
 
 from httpx import AsyncClient
 
-from airthings_api_client import Client, AuthenticatedClient
+from airthings_api_client import AuthenticatedClient, Client
 from airthings_api_client.api.accounts import get_accounts_ids
 from airthings_api_client.api.device import get_devices
 from airthings_api_client.api.sensor import get_multiple_sensors
@@ -18,9 +17,9 @@ from airthings_api_client.models.device_response import DeviceResponse
 from airthings_api_client.models.get_multiple_sensors_unit import GetMultipleSensorsUnit
 from airthings_api_client.models.sensors_response import SensorsResponse
 from airthings_api_client.types import Unset
-from airthings_sdk.const import AUTH_URL, API_URL
-from airthings_sdk.errors import UnexpectedStatusError, UnexpectedPayloadError, ApiError
-from airthings_sdk.types import AirthingsToken, AirthingsDevice
+from airthings_sdk.const import API_URL, AUTH_URL
+from airthings_sdk.errors import ApiError, UnexpectedPayloadError, UnexpectedStatusError
+from airthings_sdk.types import AirthingsDevice, AirthingsToken
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +50,7 @@ class Airthings:
         client_id: str,
         client_secret: str,
         is_metric: bool,
-        web_session: Optional[AsyncClient] = None,
+        web_session: AsyncClient | None = None,
     ):
         """Init Airthings data handler."""
         self._client_id = client_id
@@ -128,7 +127,7 @@ class Airthings:
             )
             raise UnexpectedStatusError(e.status_code, e.content) from e
 
-    def _fetch_all_accounts_ids(self) -> List[str]:
+    def _fetch_all_accounts_ids(self) -> list[str]:
         """Fetch accounts for the given client"""
         response = get_accounts_ids.sync_detailed(client=self._api_client)
 
@@ -139,7 +138,7 @@ class Airthings:
 
         return [account.id for account in (payload.accounts or []) if isinstance(account.id, str)]
 
-    def _fetch_all_devices(self, account_id: str) -> List[DeviceResponse]:
+    def _fetch_all_devices(self, account_id: str) -> list[DeviceResponse]:
         """Fetch devices for a given account"""
         response = get_devices.sync_detailed(account_id=account_id, client=self._api_client)
 
@@ -155,7 +154,7 @@ class Airthings:
         account_id: str,
         unit: GetMultipleSensorsUnit,
         page_number: int = 1,
-    ) -> List[SensorsResponse]:
+    ) -> list[SensorsResponse]:
         """Fetch sensors for a given account"""
         response = get_multiple_sensors.sync_detailed(
             account_id=account_id,
