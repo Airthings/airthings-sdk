@@ -1,0 +1,35 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: detect-aws-credentials
+        args: [--allow-missing-credentials]
+      - id: detect-private-key
+
+  # ruff and ty come from api/python/uv.lock, so a hook and CI never disagree on a version.
+  - repo: local
+    hooks:
+      - id: ruff-check-sdk
+        name: ruff check (api/python)
+        entry: uv run --locked --directory api/python ruff check --fix .
+        language: system
+        files: ^api/python/.*\.pyi?$
+        pass_filenames: false
+      - id: ruff-format-sdk
+        name: ruff format (api/python)
+        entry: uv run --locked --directory api/python ruff format .
+        language: system
+        files: ^api/python/.*\.pyi?$
+        pass_filenames: false
+      - id: ty-sdk
+        name: ty check (api/python)
+        entry: uv run --locked --directory api/python ty check
+        language: system
+        files: ^api/python/.*\.pyi?$
+        pass_filenames: false
